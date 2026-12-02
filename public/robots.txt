@@ -12,3 +12,4 @@ Allow: /
 
 User-agent: *
 Allow: /
+Sitemap: https://maths-with-sir-ahmed.vercel.app/sitemap.xml
