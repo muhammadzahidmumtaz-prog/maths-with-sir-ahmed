@@ -4,7 +4,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 
 const WA = "https://wa.me/923021442606?text=Assalam-o-Alaikum%21%20I%20want%20to%20join%20Maths%20with%20Sir%20Ahmed.%20What%20I%20want%3A%20Regular%20Classes%20%2F%20Crash%20Course%20%2F%20Past%20Paper%20Preparation.%20My%20level%3A%20O%20Level%20%2F%20A%20Level.%20Please%20share%20fee%20and%20batch%20details.";
 const TITLE = "Maths with Sir Ahmed | O & A Level Mathematics, Lahore";
-const DESC = "One goal. One mindset. The Path to A* starts here. Online O & A Level Mathematics classes with Cambridge Certified teacher Ahmed Mumtaz.";
+const DESC = "Online O & A Level Mathematics classes in Lahore with Cambridge Certified teacher Ahmed Mumtaz. Rs 6,500/month for a group of 5. Message on WhatsApp 0302 1442606 to join.";
+
+const SCHEMA = {"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","address":{"@type":"PostalAddress","addressCountry":"PK","addressLocality":"Lahore"},"description":"Online O & A Level Mathematics classes in Lahore with Cambridge Certified teacher Ahmed Mumtaz. Rs 6,500/month for a group of 5 students. Message on WhatsApp 0302 1442606 to join.","email":"TheSirAhmed.ME@gmail.com","hasOfferCatalog":{"@type":"OfferCatalog","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Course","name":"O Level Mathematics"}},{"@type":"Offer","itemOffered":{"@type":"Course","name":"A Level Mathematics"}},{"@type":"Offer","itemOffered":{"@type":"Course","name":"Crash Course"}},{"@type":"Offer","itemOffered":{"@type":"Course","name":"Past Paper Practice"}}],"name":"Mathematics courses"},"name":"Maths with Sir Ahmed","offers":{"@type":"Offer","description":"Rs 6,500 per month for a group of 5 students","price":"6500","priceCurrency":"PKR"},"sameAs":["https://www.facebook.com/profile.php?id=61596396359962","https://www.instagram.com/MathswithSirAhmed"],"telephone":"+92-302-1442606","url":"https://maths-with-sir-ahmed.vercel.app/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Yes. All classes are held online on Zoom or Google Meet."},"name":"Are the classes online?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"O Level and A Level Mathematics students."},"name":"Who can join?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"No. The fee is Rs 6,500 per month for a group of 5 students."},"name":"Is the fee per student?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Simply send a message on WhatsApp at 0302 1442606. Admissions are open — message for next batch details."},"name":"How do I register?"}]}]};
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -13,8 +15,15 @@ export const Route = createFileRoute("/")({
       { name: "description", content: DESC },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
+      { property: "og:url", content: "https://maths-with-sir-ahmed.vercel.app/" },
+      { property: "og:site_name", content: "Maths with Sir Ahmed" },
+      { property: "og:image", content: "https://maths-with-sir-ahmed.vercel.app/og-image.png" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://maths-with-sir-ahmed.vercel.app/og-image.png" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://maths-with-sir-ahmed.vercel.app/" },
     ],
   }),
   component: Index,
@@ -180,6 +189,7 @@ function Index() {
         <span className="font-serif text-xl text-primary">Σ</span>
         <p className="mt-2">© {new Date().getFullYear()} Maths with Sir Ahmed · Lahore, Pakistan</p>
       </footer>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
     </main>
   );
 }
